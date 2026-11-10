@@ -1,0 +1,35 @@
+name: TFGuardrail CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Scan secure fixture (must pass)
+        run: python -m cloudguard scan fixtures/secure-plan.json --fail-on high
+      - name: Scan vulnerable fixture (must fail policy gate)
+        shell: bash
+        run: |
+          set +e
+          python -m cloudguard scan fixtures/vulnerable-plan.json --fail-on high
+          status=$?
+          set -e
+          if [ "$status" -ne 1 ]; then
+            echo "Expected policy violation exit code 1; received $status"
+            exit 1
+          fi
+          echo "Expected policy violations detected."

@@ -1,0 +1,10 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.0",
+  "resource_changes": [
+    {"address": "aws_security_group.app", "type": "aws_security_group", "change": {"actions": ["create"], "after": {"ingress": [{"protocol": "tcp", "from_port": 443, "to_port": 443, "cidr_blocks": ["10.0.0.0/16"]}]}}},
+    {"address": "aws_ebs_volume.data", "type": "aws_ebs_volume", "change": {"actions": ["create"], "after": {"encrypted": true}}},
+    {"address": "aws_db_instance.app", "type": "aws_db_instance", "change": {"actions": ["create"], "after": {"publicly_accessible": false, "storage_encrypted": true}}},
+    {"address": "aws_s3_bucket_public_access_block.data", "type": "aws_s3_bucket_public_access_block", "change": {"actions": ["create"], "after": {"block_public_acls": true, "ignore_public_acls": true, "block_public_policy": true, "restrict_public_buckets": true}}}
+  ]
+}

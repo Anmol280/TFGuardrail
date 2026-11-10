@@ -1,0 +1,13 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.0",
+  "resource_changes": [
+    {"address": "aws_security_group.admin", "type": "aws_security_group", "change": {"actions": ["create"], "after": {"ingress": [{"protocol": "tcp", "from_port": 22, "to_port": 22, "cidr_blocks": ["0.0.0.0/0"]}]}}},
+    {"address": "aws_ebs_volume.unencrypted", "type": "aws_ebs_volume", "change": {"actions": ["create"], "after": {"encrypted": false}}},
+    {"address": "aws_db_instance.public", "type": "aws_db_instance", "change": {"actions": ["create"], "after": {"publicly_accessible": true, "storage_encrypted": false}}},
+    {"address": "aws_s3_bucket_acl.public", "type": "aws_s3_bucket_acl", "change": {"actions": ["create"], "after": {"acl": "public-read"}}},
+    {"address": "aws_s3_bucket_policy.public", "type": "aws_s3_bucket_policy", "change": {"actions": ["create"], "after": {"policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"s3:GetObject\",\"Resource\":\"*\"}]}"}}},
+    {"address": "aws_s3_bucket_public_access_block.weak", "type": "aws_s3_bucket_public_access_block", "change": {"actions": ["create"], "after": {"block_public_acls": false, "ignore_public_acls": true, "block_public_policy": false, "restrict_public_buckets": true}}},
+    {"address": "aws_iam_policy.admin", "type": "aws_iam_policy", "change": {"actions": ["create"], "after": {"policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":\"*\",\"Resource\":\"*\"}]}"}}}
+  ]
+}
